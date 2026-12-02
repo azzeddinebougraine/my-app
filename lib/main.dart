@@ -65,6 +65,76 @@
 //   }
 // }
 
+//
+// import 'package:flutter/material.dart';
+
+// void main() => runApp(const MyApp());
+
+// class MyApp extends StatelessWidget {
+//   const MyApp({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return const MaterialApp(
+//       title: 'Flutter Demo',
+//       debugShowCheckedModeBanner: false,
+//       home: HomeScreen(),
+//     );
+//   }
+// }
+
+// class HomeScreen extends StatelessWidget {
+//   const HomeScreen({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: const Text('AppBar'),
+//         backgroundColor: Colors.redAccent,
+//       ),
+//       body: Column(
+//         children: [
+//           SizedBox(height: 20),
+//           Row(
+//             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//             children: [
+//               _box('A', Colors.red),
+//               _box('B', Colors.blue),
+//               _box('C', Colors.blue),
+//             ],
+//           ),
+//           const SizedBox(height: 24),
+//           Column(
+//             children: [
+//               _box('A', Colors.red),
+//               const SizedBox(height: 12),
+//               _box('B', Colors.blue),
+//               SizedBox(height: 20),
+//               _box('C', Colors.amber),
+//               Image.asset("images/image1.png", height: 200, width: 200),
+//             ],
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+
+//   Widget _box(String label, Color color) {
+//     return Container(
+//       width: 100,
+//       height: 100,
+//       color: color,
+//       alignment: Alignment.center,
+//       child: Text(
+//         label,
+//         style: const TextStyle(color: Colors.white, fontSize: 24),
+//       ),
+//     );
+//   }
+// }
+
+//
 import 'package:flutter/material.dart';
 
 void main() => runApp(const MyApp());
@@ -73,61 +143,72 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Flutter Demo',
-      debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
-    );
-  }
+  Widget build(BuildContext context) =>
+      const MaterialApp(debugShowCheckedModeBanner: false, home: JeuClick());
 }
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class JeuClick extends StatefulWidget {
+  const JeuClick({super.key});
+
+  @override
+  State<JeuClick> createState() => _JeuClickState();
+}
+
+class _JeuClickState extends State<JeuClick> {
+  bool swapped = false;
+
+  void flip() => setState(() => swapped = !swapped);
+
+  Widget buildCard(String path) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: flip,
+        child: Container(
+          margin: const EdgeInsets.all(8),
+          height: 150,
+          decoration: BoxDecoration(
+            color: Colors.teal.shade50,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: Image.asset(path, key: ValueKey(path), fit: BoxFit.contain),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final left = swapped ? 'images/image2.png' : 'images/image1.png';
+    final right = swapped ? 'images/image1.png' : 'images/image2.png';
+    final text = swapped ? 'Bravo!' : 'Essaye encore!';
+
     return Scaffold(
+      backgroundColor: const Color(0xFFE6F0B0),
       appBar: AppBar(
-        title: const Text('AppBar'),
-        backgroundColor: Colors.redAccent,
+        title: const Text('Jeux de Click'),
+        centerTitle: true,
+        backgroundColor: Colors.indigo.shade200,
       ),
       body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _box('A', Colors.red),
-              _box('B', Colors.blue),
-              _box('C', Colors.blue),
-            ],
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: Text(
+              text,
+              key: ValueKey(text),
+              style: const TextStyle(fontSize: 18),
+            ),
           ),
-          const SizedBox(height: 24),
-          Column(
-            children: [
-              _box('A', Colors.red),
-              const SizedBox(height: 12),
-              _box('B', Colors.blue),
-              SizedBox(height: 20),
-              _box('C', Colors.amber),
-              Image.asset("images/image1.png", height: 200, width: 200),
-            ],
+          const SizedBox(height: 30),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(children: [buildCard(left), buildCard(right)]),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _box(String label, Color color) {
-    return Container(
-      width: 100,
-      height: 100,
-      color: color,
-      alignment: Alignment.center,
-      child: Text(
-        label,
-        style: const TextStyle(color: Colors.white, fontSize: 24),
       ),
     );
   }
