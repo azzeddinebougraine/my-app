@@ -215,11 +215,117 @@
 // }
 
 //
+// import 'dart:math';
+
+// import 'package:flutter/material.dart';
+
+// void main() => runApp(const MyApp());
+
+// class MyApp extends StatelessWidget {
+//   const MyApp({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return const MaterialApp(
+//       title: 'Jeux de Click',
+//       debugShowCheckedModeBanner: false,
+//       home: HomeScreen(),
+//     );
+//   }
+// }
+
+// class HomeScreen extends StatefulWidget {
+//   const HomeScreen({super.key});
+
+//   @override
+//   State<HomeScreen> createState() => _HomeScreenState();
+// }
+
+// class _HomeScreenState extends State<HomeScreen> {
+//   final letters = ['image1', 'image2'];
+//   final random = Random();
+
+//   String left = 'image1';
+//   String right = 'image1';
+//   String result = 'Essaye encore!';
+//   bool busy = false;
+
+//   Future<void> _play() async {
+//     if (busy) return;
+//     busy = true;
+//     setState(() => result = '...');
+
+//     for (var i = 0; i < 10; i++) {
+//       setState(() {
+//         left = letters[random.nextInt(letters.length)];
+//         right = letters[random.nextInt(letters.length)];
+//       });
+//       await Future.delayed(const Duration(milliseconds: 200));
+//       if (!mounted) return;
+//     }
+
+//     setState(
+//       () => result = left == right ? 'Same image' : 'Not the same image',
+//     );
+//     busy = false;
+//   }
+
+//   Widget _card(String letter) {
+//     return Expanded(
+//       child: InkWell(
+//         onTap: _play,
+//         borderRadius: BorderRadius.circular(12),
+//         child: Container(
+//           margin: const EdgeInsets.all(8),
+//           height: 150,
+//           decoration: BoxDecoration(
+//             color: Colors.teal.shade50,
+//             borderRadius: BorderRadius.circular(12),
+//           ),
+//           child: Image.asset('images/$letter.png', fit: BoxFit.contain),
+//         ),
+//       ),
+//     );
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       backgroundColor: const Color(0xFFE6F0B0),
+//       appBar: AppBar(
+//         title: const Text('Jeux de Click'),
+//         centerTitle: true,
+//         backgroundColor: Colors.indigo.shade200,
+//       ),
+//       body: Column(
+//         mainAxisAlignment: MainAxisAlignment.center,
+//         children: [
+//           Text(result, style: const TextStyle(fontSize: 18)),
+//           const SizedBox(height: 30),
+//           Padding(
+//             padding: const EdgeInsets.symmetric(horizontal: 12),
+//             child: Row(children: [_card(left), _card(right)]),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
+
+//
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 
 void main() => runApp(const MyApp());
+
+class AppColors {
+  static const background = Color(0xFFF5F1E8); // crème
+  static const primary = Color(0xFF1F2A44); // bleu nuit
+  static const accent = Colors.white;
+  static const card = Colors.white;
+  static const text = Color(0xFF1F2A44);
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -264,26 +370,30 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
     }
 
-    setState(
-      () => result = left == right ? 'Same image' : 'Not the same image',
-    );
-    busy = false;
+    setState(() {
+      result = left == right ? 'Same image' : 'Not the same image';
+      busy = false;
+    });
   }
 
   Widget _card(String letter) {
     return Expanded(
-      child: InkWell(
-        onTap: _play,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          margin: const EdgeInsets.all(8),
-          height: 150,
-          decoration: BoxDecoration(
-            color: Colors.teal.shade50,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Image.asset('images/$letter.png', fit: BoxFit.contain),
+      child: Container(
+        margin: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(12),
+        height: 150,
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.primary.withOpacity(0.15),
+              blurRadius: 12,
+              offset: const Offset(0, 6),
+            ),
+          ],
         ),
+        child: Image.asset('images/$letter.png', fit: BoxFit.contain),
       ),
     );
   }
@@ -291,20 +401,50 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFE6F0B0),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Jeux de Click'),
+        title: const Text(
+          'Jeux de Click',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 1,
+          ),
+        ),
         centerTitle: true,
-        backgroundColor: Colors.indigo.shade200,
+        backgroundColor: AppColors.primary,
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(result, style: const TextStyle(fontSize: 18)),
+          Text(
+            result,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              color: AppColors.text,
+            ),
+          ),
           const SizedBox(height: 30),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(children: [_card(left), _card(right)]),
+          ),
+          const SizedBox(height: 30),
+          ElevatedButton(
+            onPressed: busy ? null : _play,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.accent,
+              foregroundColor: AppColors.primary,
+              padding: const EdgeInsets.symmetric(horizontal: 44, vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30),
+              ),
+            ),
+            child: const Text(
+              'Jouer',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),
