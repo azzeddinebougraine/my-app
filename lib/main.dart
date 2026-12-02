@@ -135,6 +135,88 @@
 // }
 
 //
+// import 'package:flutter/material.dart';
+
+// void main() => runApp(const MyApp());
+
+// class MyApp extends StatelessWidget {
+//   const MyApp({super.key});
+
+//   @override
+//   Widget build(BuildContext context) =>
+//       const MaterialApp(debugShowCheckedModeBanner: false, home: JeuClick());
+// }
+
+// class JeuClick extends StatefulWidget {
+//   const JeuClick({super.key});
+
+//   @override
+//   State<JeuClick> createState() => _JeuClickState();
+// }
+
+// class _JeuClickState extends State<JeuClick> {
+//   bool swapped = false;
+
+//   void flip() => setState(() => swapped = !swapped);
+
+//   Widget buildCard(String path) {
+//     return Expanded(
+//       child: GestureDetector(
+//         onTap: flip,
+//         child: Container(
+//           margin: const EdgeInsets.all(8),
+//           height: 150,
+//           decoration: BoxDecoration(
+//             color: Colors.teal.shade50,
+//             borderRadius: BorderRadius.circular(12),
+//           ),
+//           child: AnimatedSwitcher(
+//             duration: const Duration(milliseconds: 300),
+//             child: Image.asset(path, key: ValueKey(path), fit: BoxFit.contain),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     final left = swapped ? 'images/image2.png' : 'images/image1.png';
+//     final right = swapped ? 'images/image1.png' : 'images/image2.png';
+//     final text = swapped ? 'Bravo!' : 'Essaye encore!';
+
+//     return Scaffold(
+//       backgroundColor: const Color(0xFFE6F0B0),
+//       appBar: AppBar(
+//         title: const Text('Jeux de Click'),
+//         centerTitle: true,
+//         backgroundColor: Colors.indigo.shade200,
+//       ),
+//       body: Column(
+//         mainAxisAlignment: MainAxisAlignment.center,
+//         children: [
+//           AnimatedSwitcher(
+//             duration: const Duration(milliseconds: 300),
+//             child: Text(
+//               text,
+//               key: ValueKey(text),
+//               style: const TextStyle(fontSize: 18),
+//             ),
+//           ),
+//           const SizedBox(height: 30),
+//           Padding(
+//             padding: const EdgeInsets.symmetric(horizontal: 12),
+//             child: Row(children: [buildCard(left), buildCard(right)]),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
+
+//
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 void main() => runApp(const MyApp());
@@ -143,26 +225,56 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const MaterialApp(debugShowCheckedModeBanner: false, home: JeuClick());
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      title: 'Jeux de Click',
+      debugShowCheckedModeBanner: false,
+      home: HomeScreen(),
+    );
+  }
 }
 
-class JeuClick extends StatefulWidget {
-  const JeuClick({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  State<JeuClick> createState() => _JeuClickState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _JeuClickState extends State<JeuClick> {
-  bool swapped = false;
+class _HomeScreenState extends State<HomeScreen> {
+  final letters = ['image1', 'image2'];
+  final random = Random();
 
-  void flip() => setState(() => swapped = !swapped);
+  String left = 'image1';
+  String right = 'image1';
+  String result = 'Essaye encore!';
+  bool busy = false;
 
-  Widget buildCard(String path) {
+  Future<void> _play() async {
+    if (busy) return;
+    busy = true;
+    setState(() => result = '...');
+
+    for (var i = 0; i < 10; i++) {
+      setState(() {
+        left = letters[random.nextInt(letters.length)];
+        right = letters[random.nextInt(letters.length)];
+      });
+      await Future.delayed(const Duration(milliseconds: 200));
+      if (!mounted) return;
+    }
+
+    setState(
+      () => result = left == right ? 'Same image' : 'Not the same image',
+    );
+    busy = false;
+  }
+
+  Widget _card(String letter) {
     return Expanded(
-      child: GestureDetector(
-        onTap: flip,
+      child: InkWell(
+        onTap: _play,
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           margin: const EdgeInsets.all(8),
           height: 150,
@@ -170,10 +282,7 @@ class _JeuClickState extends State<JeuClick> {
             color: Colors.teal.shade50,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            child: Image.asset(path, key: ValueKey(path), fit: BoxFit.contain),
-          ),
+          child: Image.asset('images/$letter.png', fit: BoxFit.contain),
         ),
       ),
     );
@@ -181,10 +290,6 @@ class _JeuClickState extends State<JeuClick> {
 
   @override
   Widget build(BuildContext context) {
-    final left = swapped ? 'images/image2.png' : 'images/image1.png';
-    final right = swapped ? 'images/image1.png' : 'images/image2.png';
-    final text = swapped ? 'Bravo!' : 'Essaye encore!';
-
     return Scaffold(
       backgroundColor: const Color(0xFFE6F0B0),
       appBar: AppBar(
@@ -195,18 +300,11 @@ class _JeuClickState extends State<JeuClick> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            child: Text(
-              text,
-              key: ValueKey(text),
-              style: const TextStyle(fontSize: 18),
-            ),
-          ),
+          Text(result, style: const TextStyle(fontSize: 18)),
           const SizedBox(height: 30),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(children: [buildCard(left), buildCard(right)]),
+            child: Row(children: [_card(left), _card(right)]),
           ),
         ],
       ),
