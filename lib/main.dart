@@ -602,15 +602,33 @@
 //
 //
 //
+// import 'package:material_ui/material_ui.dart';
+
+// void main() {
+//   runApp(
+//     MaterialApp(
+//       home: Scaffold(
+//         body: SafeArea(child: Column(children: [Text('Nom'), Text('Filiere')])),
+//       ), // Scaffold
+//     ), // MaterialApp
+//   );
+// }
+//
+//
 import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
     MaterialApp(
       home: Scaffold(
-        body: SafeArea(child: Column(children: [Text('Nom'), Text('Filiere')])),
-      ), // Scaffold
-    ), // MaterialApp
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(30.0),
+            child: Column(children: [Text('Nom'), Text('Filiere')]),
+          ),
+        ),
+      ),
+    ),
   );
 }
 //
