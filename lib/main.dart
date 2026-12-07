@@ -66,6 +66,7 @@
 // }
 
 //
+//
 // import 'package:flutter/material.dart';
 
 // void main() => runApp(const MyApp());
@@ -134,6 +135,7 @@
 //   }
 // }
 
+//
 //
 // import 'package:flutter/material.dart';
 
@@ -214,6 +216,7 @@
 //   }
 // }
 
+//
 //
 // import 'dart:math';
 
@@ -312,6 +315,7 @@
 //   }
 // }
 
+//
 //
 // import 'dart:math';
 
@@ -453,31 +457,55 @@
 // }
 
 //
+//
+// import 'package:flutter/material.dart';
+
+// void main() => runApp(const MaterialApp(home: FirstApp()));
+
+// class FirstApp extends StatefulWidget {
+//   const FirstApp({super.key});
+//   @override
+//   State<FirstApp> createState() => _FirstAppState();
+// }
+
+// class _FirstAppState extends State<FirstApp> {
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(title: const Text('Liste Horizontale'), centerTitle: true),
+//       body: ListView(
+//         scrollDirection: Axis.horizontal,
+//         children: [
+//           Container(width: 150, color: Colors.red[300]),
+//           Container(width: 150, color: Colors.indigo[200]),
+//           Container(width: 150, color: Colors.green[400]),
+//           Container(width: 150, color: Colors.yellow[300]),
+//           Container(width: 150, color: Colors.orange[300]),
+//         ],
+//       ),
+//     );
+//   }
+// }
+//
+
+//
+
+//
 import 'package:flutter/material.dart';
 
-void main() => runApp(const MaterialApp(home: FirstApp()));
-
-class FirstApp extends StatefulWidget {
-  const FirstApp({super.key});
-  @override
-  State<FirstApp> createState() => _FirstAppState();
-}
-
-class _FirstAppState extends State<FirstApp> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Liste Horizontale'), centerTitle: true),
-      body: ListView(
-        scrollDirection: Axis.horizontal,
-        children: [
-          Container(width: 150, color: Colors.red[300]),
-          Container(width: 150, color: Colors.indigo[200]),
-          Container(width: 150, color: Colors.green[400]),
-          Container(width: 150, color: Colors.yellow[300]),
-          Container(width: 150, color: Colors.orange[300]),
-        ],
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: SizedBox(
+              width: 100,
+              child: Container(height: 60, width: 200, color: Colors.red),
+            ),
+          ),
+        ),
       ),
-    );
-  }
+    ),
+  );
 }
