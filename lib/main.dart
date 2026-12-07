@@ -491,21 +491,62 @@
 //
 
 //
+// import 'package:flutter/material.dart';
+
+// void main() {
+//   runApp(
+//     MaterialApp(
+//       home: Scaffold(
+//         body: SafeArea(
+//           child: Center(
+//             child: SizedBox(
+//               width: 100,
+//               child: Container(height: 60, width: 200, color: Colors.red),
+//             ),
+//           ),
+//         ),
+//       ),
+//     ),
+//   );
+// }
+//
+//
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(
-    MaterialApp(
-      home: Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: SizedBox(
-              width: 100,
-              child: Container(height: 60, width: 200, color: Colors.red),
-            ),
-          ),
+void main() => runApp(const MaterialApp(home: Demo()));
+
+class Demo extends StatelessWidget {
+  const Demo({super.key});
+
+  Widget bloc(Widget box) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [const SizedBox(height: 40), box, const SizedBox(height: 40)],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final box = Container(
+      width: 200,
+      height: 60,
+      decoration: BoxDecoration(
+        color: Colors.deepPurple.shade100,
+        borderRadius: BorderRadius.circular(6),
+      ),
+    );
+
+    return Scaffold(
+      body: Center(
+        child: Wrap(
+          spacing: 60,
+          runSpacing: 40,
+          children: [
+            bloc(box),
+            bloc(SizedBox(width: 100, child: box)),
+          ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
