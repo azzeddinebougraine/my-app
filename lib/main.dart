@@ -895,6 +895,43 @@
 //
 //
 //
+// import 'package:flutter/material.dart';
+
+// void main() {
+//   runApp(
+//     MaterialApp(
+//       home: Scaffold(
+//         backgroundColor: Colors.white,
+//         body: SafeArea(
+//           child: Column(
+//             children: [
+//               const SizedBox(height: 16),
+//               const Text('Center'),
+//               Expanded(
+//                 child: Center(
+//                   child: Container(
+//                     width: 240,
+//                     height: 160,
+//                     decoration: BoxDecoration(
+//                       color: Colors.blue.shade50,
+//                       border: Border.all(color: Colors.blue),
+//                       borderRadius: BorderRadius.circular(8),
+//                     ),
+//                     child: const Center(
+//                       child: Icon(Icons.star, color: Colors.orange),
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ),
+//     ),
+//   );
+// }
+//
+//
 import 'package:flutter/material.dart';
 
 void main() {
@@ -906,7 +943,7 @@ void main() {
           child: Column(
             children: [
               const SizedBox(height: 16),
-              const Text('Center'),
+              const Text('Align'),
               Expanded(
                 child: Center(
                   child: Container(
@@ -917,7 +954,8 @@ void main() {
                       border: Border.all(color: Colors.blue),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Center(
+                    child: const Align(
+                      alignment: Alignment.bottomRight,
                       child: Icon(Icons.star, color: Colors.orange),
                     ),
                   ),
