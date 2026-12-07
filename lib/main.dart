@@ -790,29 +790,66 @@
 //
 //
 //
+// import 'package:flutter/material.dart';
+
+// void main() {
+//   runApp(
+//     MaterialApp(
+//       home: Scaffold(
+//         backgroundColor: const Color(0xFFF7F5F0),
+//         body: SafeArea(
+//           child: Padding(
+//             padding: const EdgeInsets.all(20),
+//             child: Container(
+//               height: 200,
+//               width: 200,
+//               color: const Color(0xFF8D99AE), // gris argenté // doré
+//               child: Container(
+//                 margin: const EdgeInsets.all(20),
+//                 color: const Color(0xFF14213D), // bleu nuit
+//                 child: const Text(
+//                   'Profil',
+//                   style: TextStyle(color: Color(0xFFF7F5F0), fontSize: 20),
+//                 ),
+//               ),
+//             ),
+//           ),
+//         ),
+//       ),
+//     ),
+//   );
+// }
+//
+//
+//
 import 'package:flutter/material.dart';
 
 void main() {
   runApp(
     MaterialApp(
       home: Scaffold(
-        backgroundColor: const Color(0xFFF7F5F0),
+        backgroundColor: Colors.white,
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Container(
-              height: 200,
-              width: 200,
-              color: const Color(0xFF8D99AE), // gris argenté // doré
-              child: Container(
-                margin: const EdgeInsets.all(20),
-                color: const Color(0xFF14213D), // bleu nuit
-                child: const Text(
-                  'Profil',
-                  style: TextStyle(color: Color(0xFFF7F5F0), fontSize: 20),
+          child: Column(
+            children: [
+              const SizedBox(height: 16),
+              const Text('Rayon 12'),
+              Expanded(
+                child: Center(
+                  child: Container(
+                    width: 220,
+                    height: 70,
+                    padding: const EdgeInsets.fromLTRB(8, 20, 8, 8),
+                    decoration: BoxDecoration(
+                      color: Colors.blue.shade50,
+                      border: Border.all(color: Colors.blue),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Text('Text'),
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),
