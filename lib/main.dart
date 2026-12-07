@@ -633,24 +633,69 @@
 // }
 //
 //
-import 'package:material_ui/material_ui.dart';
+// import 'package:material_ui/material_ui.dart';
+
+// void main() {
+//   runApp(
+//     MaterialApp(
+//       home: Scaffold(
+//         body: SafeArea(
+//           child: Padding(
+//             padding: EdgeInsets.fromLTRB(20, 20, 20, 20),
+//             child: Column(
+//               children: [Text('Nom'), SizedBox(height: 30.0), Text('Filiere')],
+//             ),
+//           ),
+//         ),
+//       ),
+//     ),
+//   );
+// }
+//
+//
+//
+import 'package:flutter/material.dart';
 
 void main() {
   runApp(
     MaterialApp(
       home: Scaffold(
+        backgroundColor: Colors.white,
         body: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(20, 20, 20, 20),
-            child: Column(
-              children: [Text('Nom'), SizedBox(height: 30.0), Text('Filiere')],
-            ),
+          child: Column(
+            children: [
+              const SizedBox(height: 16),
+              const Text('Valeurs initiales'),
+              Expanded(
+                child: Center(
+                  child: Container(
+                    width: 160,
+                    height: 150,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Container(
+                      margin: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Text(
+                        'Profil',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
     ),
   );
 }
-//
 //
 //
