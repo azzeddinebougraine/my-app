@@ -744,48 +744,78 @@
 // }
 //
 //
+// import 'package:flutter/material.dart';
+
+// void main() {
+//   runApp(
+//     MaterialApp(
+//       home: Scaffold(
+//         backgroundColor: Colors.white,
+//         body: SafeArea(
+//           child: Column(
+//             children: [
+//               const SizedBox(height: 16),
+//               const Text('Padding doublé'),
+//               Expanded(
+//                 child: Center(
+//                   child: Container(
+//                     width: 160,
+//                     height: 150,
+//                     decoration: BoxDecoration(
+//                       color: Colors.grey.shade300,
+//                       borderRadius: BorderRadius.circular(8),
+//                     ),
+//                     child: Container(
+//                       margin: const EdgeInsets.all(8),
+//                       padding: const EdgeInsets.all(32),
+//                       decoration: BoxDecoration(
+//                         color: Colors.white,
+//                         borderRadius: BorderRadius.circular(6),
+//                       ),
+//                       child: const Text(
+//                         'Profil',
+//                         style: TextStyle(fontWeight: FontWeight.bold),
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ),
+//     ),
+//   );
+// }
+//
+//
+//
 import 'package:flutter/material.dart';
 
 void main() {
   runApp(
     MaterialApp(
       home: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF7F5F0),
         body: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 16),
-              const Text('Padding doublé'),
-              Expanded(
-                child: Center(
-                  child: Container(
-                    width: 160,
-                    height: 150,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Container(
-                      margin: const EdgeInsets.all(8),
-                      padding: const EdgeInsets.all(32),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: const Text(
-                        'Profil',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Container(
+              height: 200,
+              width: 200,
+              color: const Color(0xFF8D99AE), // gris argenté // doré
+              child: Container(
+                margin: const EdgeInsets.all(20),
+                color: const Color(0xFF14213D), // bleu nuit
+                child: const Text(
+                  'Profil',
+                  style: TextStyle(color: Color(0xFFF7F5F0), fontSize: 20),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
     ),
   );
 }
-//
-//
