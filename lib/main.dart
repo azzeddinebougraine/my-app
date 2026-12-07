@@ -654,6 +654,51 @@
 //
 //
 //
+// import 'package:flutter/material.dart';
+
+// void main() {
+//   runApp(
+//     MaterialApp(
+//       home: Scaffold(
+//         backgroundColor: Colors.white,
+//         body: SafeArea(
+//           child: Column(
+//             children: [
+//               const SizedBox(height: 16),
+//               const Text('Valeurs initiales'),
+//               Expanded(
+//                 child: Center(
+//                   child: Container(
+//                     width: 160,
+//                     height: 150,
+//                     decoration: BoxDecoration(
+//                       color: Colors.grey.shade300,
+//                       borderRadius: BorderRadius.circular(8),
+//                     ),
+//                     child: Container(
+//                       margin: const EdgeInsets.all(8),
+//                       padding: const EdgeInsets.all(16),
+//                       decoration: BoxDecoration(
+//                         color: Colors.white,
+//                         borderRadius: BorderRadius.circular(6),
+//                       ),
+//                       child: const Text(
+//                         'Profil',
+//                         style: TextStyle(fontWeight: FontWeight.bold),
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ),
+//     ),
+//   );
+// }
+//
+//
 import 'package:flutter/material.dart';
 
 void main() {
@@ -665,7 +710,7 @@ void main() {
           child: Column(
             children: [
               const SizedBox(height: 16),
-              const Text('Valeurs initiales'),
+              const Text('Marge doublée'),
               Expanded(
                 child: Center(
                   child: Container(
@@ -676,7 +721,7 @@ void main() {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Container(
-                      margin: const EdgeInsets.all(8),
+                      margin: const EdgeInsets.all(16),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: Colors.white,
