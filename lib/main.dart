@@ -858,116 +858,6 @@
 // }
 //
 //
-// import 'package:flutter/material.dart';
-
-// void main() {
-//   runApp(
-//     MaterialApp(
-//       home: Scaffold(
-//         backgroundColor: Colors.white,
-//         body: SafeArea(
-//           child: Column(
-//             children: [
-//               const SizedBox(height: 16),
-//               const Text('Rayon 24 avec padding'),
-//               Expanded(
-//                 child: Center(
-//                   child: Container(
-//                     width: 220,
-//                     height: 70,
-//                     padding: const EdgeInsets.fromLTRB(20, 20, 8, 8),
-//                     decoration: BoxDecoration(
-//                       color: Colors.blue.shade50,
-//                       border: Border.all(color: Colors.blue),
-//                       borderRadius: BorderRadius.circular(24),
-//                     ),
-//                     child: const Text('Text'),
-//                   ),
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//       ),
-//     ),
-//   );
-// }
-//
-//
-//
-// import 'package:flutter/material.dart';
-
-// void main() {
-//   runApp(
-//     MaterialApp(
-//       home: Scaffold(
-//         backgroundColor: Colors.white,
-//         body: SafeArea(
-//           child: Column(
-//             children: [
-//               const SizedBox(height: 16),
-//               const Text('Center'),
-//               Expanded(
-//                 child: Center(
-//                   child: Container(
-//                     width: 240,
-//                     height: 160,
-//                     decoration: BoxDecoration(
-//                       border: Border.all(color: Colors.grey),
-//                       borderRadius: BorderRadius.circular(8),
-//                     ),
-//                     child: const Center(
-//                       child: Icon(Icons.star, color: Colors.orange),
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//       ),
-//     ),
-//   );
-// }
-//
-//
-// import 'package:flutter/material.dart';
-
-// void main() {
-//   runApp(
-//     MaterialApp(
-//       home: Scaffold(
-//         backgroundColor: Colors.white,
-//         body: SafeArea(
-//           child: Column(
-//             children: [
-//               const SizedBox(height: 16),
-//               const Text('Align'),
-//               Expanded(
-//                 child: Center(
-//                   child: Container(
-//                     width: 240,
-//                     height: 160,
-//                     decoration: BoxDecoration(
-//                       border: Border.all(color: Colors.grey),
-//                       borderRadius: BorderRadius.circular(8),
-//                     ),
-//                     child: const Align(
-//                       alignment: Alignment.bottomRight,
-//                       child: Icon(Icons.star, color: Colors.orange),
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//       ),
-//     ),
-//   );
-// }
-//
-//
 import 'package:flutter/material.dart';
 
 void main() {
@@ -979,20 +869,19 @@ void main() {
           child: Column(
             children: [
               const SizedBox(height: 16),
-              const Text('Align'),
+              const Text('Rayon 24 avec padding'),
               Expanded(
                 child: Center(
                   child: Container(
-                    width: 240,
-                    height: 160,
+                    width: 220,
+                    height: 70,
+                    padding: const EdgeInsets.fromLTRB(20, 20, 8, 8),
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey),
-                      borderRadius: BorderRadius.circular(8),
+                      color: Colors.blue.shade50,
+                      border: Border.all(color: Colors.blue),
+                      borderRadius: BorderRadius.circular(24),
                     ),
-                    child: const Align(
-                      alignment: Alignment.topLeft,
-                      child: Icon(Icons.star, color: Colors.orange),
-                    ),
+                    child: const Text('Text'),
                   ),
                 ),
               ),
