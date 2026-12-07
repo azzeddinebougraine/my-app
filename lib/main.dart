@@ -615,6 +615,24 @@
 // }
 //
 //
+// import 'package:material_ui/material_ui.dart';
+
+// void main() {
+//   runApp(
+//     MaterialApp(
+//       home: Scaffold(
+//         body: SafeArea(
+//           child: Padding(
+//             padding: const EdgeInsets.all(30.0),
+//             child: Column(children: [Text('Nom'), Text('Filiere')]),
+//           ),
+//         ),
+//       ),
+//     ),
+//   );
+// }
+//
+//
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -623,13 +641,16 @@ void main() {
       home: Scaffold(
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(30.0),
-            child: Column(children: [Text('Nom'), Text('Filiere')]),
+            padding: EdgeInsets.fromLTRB(20, 20, 20, 20),
+            child: Column(
+              children: [Text('Nom'), SizedBox(height: 30.0), Text('Filiere')],
+            ),
           ),
         ),
       ),
     ),
   );
 }
+//
 //
 //
