@@ -552,48 +552,66 @@
 // }
 //
 //
-import 'package:flutter/material.dart';
+// import 'package:flutter/material.dart';
 
-void main() => runApp(const MaterialApp(home: Demo()));
+// void main() => runApp(const MaterialApp(home: Demo()));
 
-class Demo extends StatelessWidget {
-  const Demo({super.key});
+// class Demo extends StatelessWidget {
+//   const Demo({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    final box = Container(
-      width: 200,
-      height: 60,
-      decoration: BoxDecoration(
-        color: Colors.deepPurple.shade100,
-        borderRadius: BorderRadius.circular(6),
-      ),
-    );
+//   @override
+//   Widget build(BuildContext context) {
+//     final box = Container(
+//       width: 200,
+//       height: 60,
+//       decoration: BoxDecoration(
+//         color: Colors.deepPurple.shade100,
+//         borderRadius: BorderRadius.circular(6),
+//       ),
+//     );
 
-    // return Scaffold(
-    //   body: Center(
-    //     child: Wrap(
-    //       spacing: 60,
-    //       runSpacing: 40,
-    //       children: [
-    //         box,
-    //         SizedBox(width: 100, child: box),
-    //       ],
-    //     ),
-    //   ),
-    // );
+//     // return Scaffold(
+//     //   body: Center(
+//     //     child: Wrap(
+//     //       spacing: 60,
+//     //       runSpacing: 40,
+//     //       children: [
+//     //         box,
+//     //         SizedBox(width: 100, child: box),
+//     //       ],
+//     //     ),
+//     //   ),
+//     // );
 
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            box,
-            const SizedBox(height: 150),
-            SizedBox(width: 100, child: box),
-          ],
-        ),
-      ),
-    );
-  }
+//     return Scaffold(
+//       body: Center(
+//         child: Column(
+//           mainAxisSize: MainAxisSize.min,
+//           children: [
+//             box,
+//             const SizedBox(height: 150),
+//             SizedBox(width: 100, child: box),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
+//
+//
+//
+//
+//
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        body: SafeArea(child: Column(children: [Text('Nom'), Text('Filiere')])),
+      ), // Scaffold
+    ), // MaterialApp
+  );
 }
+//
+//
